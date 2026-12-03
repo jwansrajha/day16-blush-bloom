@@ -1,0 +1,42 @@
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">✦ SELF-CARE COLLECTION ✦</span>
+    <h1>A little glow,<br> a lot of love.</h1>
+    <p>Discover your everyday beauty essentials ♡</p>
+    <a href="#products" class="shop-btn">Shop Collection ♡</a>
+  </div>
+  <div class="hero-icon">🌷</div>
+</section>
+
+<section id="products">
+  <div class="section-heading">
+    <div>
+      <span class="subtitle">HANDPICKED FOR YOU</span>
+      <h2>Our Favorites ♡</h2>
+    </div>
+    <span class="collection-label">Beauty Essentials ✨</span>
+  </div>
+
+  <div class="products-grid">
+    @for (product of cartService.products; track product.id) {
+      <div class="product-card">
+        <div class="product-image">
+          <span>{{ product.image }}</span>
+        </div>
+
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="description">A little treat for yourself</p>
+
+          <div class="price-row">
+            <span class="price">${{ product.price }}</span>
+            <button (click)="cartService.addToCart(product)">
+              + Add to Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

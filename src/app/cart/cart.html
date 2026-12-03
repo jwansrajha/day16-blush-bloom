@@ -1,0 +1,35 @@
+
+<section class="cart-container">
+
+  <div class="cart-heading">
+    <h2>🛍️ My Shopping Bag</h2>
+    <span>{{ cartService.count() }} Items</span>
+  </div>
+
+  @if (cartService.count() === 0) {
+    <div class="empty-cart">
+      <h3>🎀 Your bag is empty!</h3>
+      <p>Time to treat yourself to something cute ♡</p>
+    </div>
+  } @else {
+    @for (product of cartService.cart(); track $index; let i = $index) {
+      <div class="cart-item">
+
+        <span>{{ product.image }} {{ product.name }}</span>
+
+        <span>${{ product.price }}</span>
+
+        <button (click)="cartService.removeFromCart(i)">
+          ✕
+        </button>
+
+      </div>
+    }
+  }
+
+  <div class="cart-total">
+    <strong>Total</strong>
+    <strong>${{ cartService.total() }}</strong>
+  </div>
+
+</section>

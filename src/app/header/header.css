@@ -1,0 +1,29 @@
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+}
+
+.logo h2 {
+  color: #9d4779;
+  font-size: 26px;
+  margin: 0;
+}
+
+.logo p {
+  color: #a17c91;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.bag {
+  background: #f8dce9;
+  color: #9d4779;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(157, 71, 121, 0.12);
+}
